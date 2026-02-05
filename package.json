@@ -1,6 +1,35 @@
 {
   "main": "main.js",
+  "name": "SambhavSoni_is-a_dev",
+  "version": "0.0.1",
+  "description": "Test app for https://sambhavsoni.is-a.dev",
+  "author": "smugcurve13",
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "com.sambhavsoni.electron",
+    "productName": "SambhavSoni_is-a_dev",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "**/*",
+      "!release/**"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  },
+  "devDependencies": {
+    "electron": "^40.1.0",
+    "electron-builder": "^26.7.0"
   }
 }
